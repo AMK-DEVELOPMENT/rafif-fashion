@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الإدارة · رفيف</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#1A2A3A">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+
+</head>
+<body class="admin">
+
+<!-- ==========================================================
+     بوابة الشيفرة
+     أول حاجة بتظهر. لو مفيش شيفرة متخزنة، الشاشة بتطلب منك
+     تحط شيفرة جديدة وتأكدها. لو فيه، بتطلب الشيفرة القديمة.
+     ========================================================== -->
+
+<div class="gate" id="gate">
+
+  <div class="gate-card">
+
+    <img class="g-mark" src="assets/logo.png" alt="رفيف" width="104" height="112">
+
+    <h1 id="gate-title">لوحة الإدارة</h1>
+
+    <p class="g-sub" id="gate-sub">اكتب الشيفرة اللي عملتها عشان تدخل.</p>
+
+    <form class="gate-form" id="gate-form" novalidate>
+
+      <div class="field" id="gate-pass-field">
+        <label for="gate-pass" id="gate-pass-label">الشيفرة</label>
+        <input class="input" id="gate-pass" type="password" autocomplete="current-password" placeholder="••••••••">
+      </div>
+
+      <div class="field" id="gate-confirm-field" hidden>
+        <label for="gate-confirm">تأكيد الشيفرة</label>
+        <input class="input" id="gate-confirm" type="password" autocomplete="new-password" placeholder="اكتبها تاني">
+      </div>
+
+      <p class="gate-msg" id="gate-msg" aria-live="polite"></p>
+
+      <button class="btn btn-accent btn-block" id="gate-submit" type="submit">افتح اللوحة</button>
+
+    </form>
+
+    <div class="honest">
+      <h2>الشيفرة دي بتعمل إيه بالظبط؟</h2>
+      <ul>
+        <li>بتمنع أي حد بيفتح الرابط ده من غير ما يعرف الشيفرة إنه يشوف اللوحة أو يعدّل.</li>
+        <li>الشيفرة بتتخزن مشفّرة في المتصفح ده بس. مفيش سيرفر، ومفيش حاجة بتتبعت لأي مكان.</li>
+        <li>مش تسجيل دخول من سيرفر. أي حد معاه جهازك أو معاه توكن GitHub بتاعك يقدر يدخل ويتحكم.</li>
+        <li>لو نسيتها: زرار تحت بيمسحها من المتصفح وتقدر تحط واحدة جديدة. اللي على GitHub مش بيتأثر.</li>
+      </ul>
+    </div>
+
+    <div class="gate-foot">
+      <button id="gate-reset" type="button">نسيت الشيفرة: امسحها من المتصفح ده</button>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- ==========================================================
+     اللوحة نفسها
+     مخفية لحد ما الشيفرة تتأكد. الشريط العلوي فيه الحالة
+     وأزرار الحفظ والقفل، وتحته تابات الأقسام.
+     ========================================================== -->
+
+<div id="app" hidden>
+
+  <div class="a-bar">
+    <div class="wrap">
+
+      <div class="a-brand">
+        <img class="a-logo" src="assets/logo.png" alt="" width="40" height="43" aria-hidden="true">
+        <span class="a-tag">لوحة الإدارة</span>
+      </div>
+
+      <div class="a-bar-right">
+        <span class="a-state" id="a-state" data-kind="ok"><i class="dot"></i> <span id="a-state-text">كله محفوظ</span></span>
+        <button class="btn btn-accent" id="a-publish" type="button">حفظ ونشر</button>
+        <button class="btn btn-line" id="a-lock" type="button">قفل</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="a-tabs" role="tablist" aria-label="أقسام اللوحة">
+    <div class="wrap">
+      <button class="a-tab" id="tab-pieces" role="tab" aria-selected="true" aria-controls="panel-pieces" type="button">القطع</button>
+      <button class="a-tab" id="tab-sizes" role="tab" aria-selected="false" aria-controls="panel-sizes" type="button">المقاسات الافتراضية</button>
+      <button class="a-tab" id="tab-publish" role="tab" aria-selected="false" aria-controls="panel-publish" type="button">النشر على GitHub</button>
+      <button class="a-tab" id="tab-help" role="tab" aria-selected="false" aria-controls="panel-help" type="button">الأمان</button>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       القطع
+       ======================================================== -->
+
+  <section class="a-panel" id="panel-pieces" role="tabpanel" aria-labelledby="tab-pieces">
+    <div class="wrap">
+
+      <div class="panel-head">
+        <div>
+          <h1>القطع</h1>
+          <p>كل قطعة ليها مقاساتها، وكل مقاس مربوط بمدى وزن بالكيلو. الترتيب هنا هو الترتيب اللي بيظهر بيه في الموقع.</p>
+        </div>
+        <div class="panel-actions">
+          <button class="btn btn-accent" id="a-add-product" type="button">+ قطعة جديدة</button>
+        </div>
+      </div>
+
+      <div class="a-stats" id="a-stats"></div>
+
+      <div class="note" id="draft-banner" hidden>
+        <span id="draft-text"></span>
+        <span class="note-actions">
+          <button class="btn btn-line btn-sm" id="draft-restore" type="button">كمّل بالنسخة المحلية</button>
+          <button class="btn btn-line btn-sm" id="draft-drop" type="button">امسحها وابدأ من المنشور</button>
+        </span>
+      </div>
+
+      <div class="p-tools">
+        <div class="search-field">
+          <span class="search-ico"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM16.2 16.2 21 21"/></svg></span>
+          <input id="p-search" type="search" placeholder="ابحث بالاسم أو الرقم…" aria-label="ابحث في القطع">
+        </div>
+        <span class="p-count" id="p-count"></span>
+      </div>
+
+      <div class="p-list" id="product-list"></div>
+
+      <div id="product-form" hidden></div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================
+       المقاسات الافتراضية
+       ======================================================== -->
+
+  <section class="a-panel" id="panel-sizes" role="tabpanel" aria-labelledby="tab-sizes" hidden>
+    <div class="wrap">
+
+      <div class="panel-head">
+        <div>
+          <h1>المقاسات الافتراضية</h1>
+          <p>المجموعة اللي بتتنسخ تلقائيًا لأي قطعة جديدة. أي تعديل هنا مش بيغيّر مقاسات القطع الموجودة، بس القطع الجديدة.</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2><span class="n">≡</span> المجموعة الافتراضية</h2>
+        <div class="size-head"><span>المقاس</span><span>من (كجم)</span><span>إلى (كجم)</span><span class="h-note">ملاحظة</span><span></span></div>
+        <div class="sizes-editor" id="default-sizes-editor"></div>
+        <div class="tool-row">
+          <button class="btn btn-line" id="a-add-default" type="button">+ مقاس</button>
+          <button class="btn btn-accent" id="a-save-defaults" type="button">حفظ المقاسات الافتراضية</button>
+        </div>
+        <p class="status-line" id="defaults-msg" aria-live="polite"></p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================
+       النشر
+       ======================================================== -->
+
+  <section class="a-panel" id="panel-publish" role="tabpanel" aria-labelledby="tab-publish" hidden>
+    <div class="wrap">
+
+      <div class="panel-head">
+        <div>
+          <h1>النشر على GitHub</h1>
+          <p>الموقع بيقرا ملف <code>data.js</code> من المستودع. الحفظ هنا بيكتب الملف ده، وكل الزوار بيشوفوا التعديل في ثواني.</p>
+        </div>
+      </div>
+
+      <div class="pub-grid">
+
+        <div class="form-card">
+          <h2><span class="n">1</span> بيانات المستودع</h2>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="gh-owner">اسم المستخدم على GitHub</label>
+              <input class="input" id="gh-owner" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="username">
+            </div>
+            <div class="field">
+              <label for="gh-repo">اسم المستودع</label>
+              <input class="input" id="gh-repo" type="text" dir="ltr" autocomplete="off" spellcheck="false" placeholder="rafif">
+            </div>
+            <div class="field">
+              <label for="gh-branch">الفرع</label>
+              <input class="input" id="gh-branch" type="text" dir="ltr" autocomplete="off" spellcheck="false" value="main">
+            </div>
+            <div class="field">
+              <label for="gh-path">مسار الملف</label>
+              <input class="input" id="gh-path" type="text" dir="ltr" autocomplete="off" spellcheck="false" value="data.js">
+            </div>
+            <div class="field span-2">
+              <label for="gh-token">التوكن (GitHub Token)</label>
+              <input class="input" id="gh-token" type="password" dir="ltr" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+              <p class="field-hint">بيتخزن في المتصفح ده بس · مش في أي ملف، ومش بيظهر في صفحة الموقع.</p>
+            </div>
+          </div>
+
+          <div class="tool-row">
+            <button class="btn btn-line" id="gh-save" type="button">احفظ الإعدادات</button>
+            <button class="btn btn-line" id="gh-test" type="button">اقرأ من GitHub</button>
+            <button class="btn btn-accent" id="gh-publish" type="button">حفظ ونشر</button>
+          </div>
+
+          <p class="status-line" id="gh-msg" aria-live="polite"></p>
+        </div>
+
+        <div class="form-card">
+          <h2><span class="n">2</span> إزاي تجيب التوكن</h2>
+
+          <ol class="pub-steps">
+            <li><span class="ps-n">1</span><span>افتح <code>github.com</code> واعمل حساب لو مفيش، وبعدين اعمل مستودع جديد واختار Public.</span></li>
+            <li><span class="ps-n">2</span><span>ارفع ملفات الموقع كلها في المستودع (نفس المجلدات اللي جوه الزيب).</span></li>
+            <li><span class="ps-n">3</span><span>من الإعدادات: <code>Developer settings</code> ثم <code>Personal access tokens</code> ثم <code>Fine-grained tokens</code> ثم <code>Generate new token</code>.</span></li>
+            <li><span class="ps-n">4</span><span>اختار المستودع بس، والصلاحية <code>Contents: Read and write</code>. مفيش أي صلاحية تانية محتاجة.</span></li>
+            <li><span class="ps-n">5</span><span>انسخ التوكن وحطه في الخانة اللي جنبك، واضغط "احفظ الإعدادات".</span></li>
+            <li><span class="ps-n">6</span><span>شغّل GitHub Pages من <code>Settings</code> ثم <code>Pages</code>، واختار الفرع <code>main</code> والمجلد <code>/root</code>.</span></li>
+          </ol>
+        </div>
+
+      </div>
+
+      <div class="form-card">
+        <h2><span class="n">3</span> نسخة احتياطية</h2>
+        <p class="field-hint">نزّل نسخة من الكتالوج على جهازك قبل أي تغيير كبير، أو استورد نسخة عندك.</p>
+        <div class="tool-row">
+          <button class="btn btn-line" id="backup-export" type="button">نزّل نسخة JSON</button>
+          <label class="btn btn-line" for="backup-file" style="cursor:pointer">استورد من ملف</label>
+          <input id="backup-file" type="file" accept="application/json,.json" hidden>
+        </div>
+        <p class="status-line" id="backup-msg" aria-live="polite"></p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================================
+       الأمان
+       ======================================================== -->
+
+  <section class="a-panel" id="panel-help" role="tabpanel" aria-labelledby="tab-help" hidden>
+    <div class="wrap">
+
+      <div class="panel-head">
+        <div>
+          <h1>الأمان والإعدادات</h1>
+          <p>الحقيقة كاملة عن اللي بيحمي اللوحة واللي مش بيحميها.</p>
+        </div>
+      </div>
+
+      <div class="pub-grid">
+
+        <div class="form-card">
+          <h2><span class="n">✓</span> اللي بتحميه اللوحة فعلًا</h2>
+          <ul class="pub-steps">
+            <li><span class="ps-n">✓</span><span>الشيفرة بتقفل الباب على أي زائر عادي بيفتح رابط <code>admin.html</code>. من غيرها مش هيشوف ولا يعدّل حاجة.</span></li>
+            <li><span class="ps-n">✓</span><span>الشيفرة بتتخزن مشفّرة (PBKDF2-SHA256 مع ملح عشوائي)، مش نص عادي.</span></li>
+            <li><span class="ps-n">✓</span><span>الصفحة <code>noindex</code> ومش موجودة في أي لينك بالموقع، وممنوعة في <code>robots.txt</code>.</span></li>
+            <li><span class="ps-n">✓</span><span>التوكن بيتخزن في متصفحك بس، ومش موجود في أي ملف من ملفات الموقع.</span></li>
+            <li><span class="ps-n">✓</span><span>كل اللي بيتكتب في اللوحة بيتعرض كنص، مش كود · يعني اسم قطعة مش هيقدر يشغّل سكريبت.</span></li>
+          </ul>
+        </div>
+
+        <div class="form-card">
+          <h2><span class="n">×</span> اللي مش بتحميه</h2>
+          <ul class="pub-steps">
+            <li><span class="ps-n">×</span><span>مش تسجيل دخول من سيرفر. الصفحة ملفات ثابتة على GitHub Pages، مفيش سيرفر يتحقق من الهوية.</span></li>
+            <li><span class="ps-n">×</span><span>أي حد معاه جهازك ومفتوح عليه المتصفح بيقدر يدخل · الشيفرة محفوظة في نفس المتصفح.</span></li>
+            <li><span class="ps-n">×</span><span>أي حد معاه التوكن بتاعك بيقدر يكتب في المستودع من غير اللوحة أصلًا.</span></li>
+            <li><span class="ps-n">×</span><span>لو الشيفرة سهلة (اسم، تاريخ ميلاد)، حد ممكن يخمّنها. استخدم جملة طويلة مش معروفة.</span></li>
+            <li><span class="ps-n">×</span><span>مفيش تشفير للملفات نفسها · الموقع ملفات ثابتة، وأي حد يقدر يشوف كود الصفحة.</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="form-card">
+        <h2><span class="n">i</span> الشيفرة</h2>
+        <p class="field-hint" id="pass-age"></p>
+
+        <div class="tool-row">
+          <button class="btn btn-line" id="pass-change" type="button">غيّر الشيفرة</button>
+          <button class="btn btn-line" id="pass-lock" type="button">اقفل اللوحة دلوقتي</button>
+        </div>
+
+        <div id="pass-change-box" hidden>
+          <div class="form-grid">
+            <div class="field">
+              <label for="pass-new">الشيفرة الجديدة</label>
+              <input class="input" id="pass-new" type="password" autocomplete="new-password">
+            </div>
+            <div class="field">
+              <label for="pass-confirm">تأكيد الشيفرة</label>
+              <input class="input" id="pass-confirm" type="password" autocomplete="new-password">
+            </div>
+          </div>
+          <div class="tool-row">
+            <button class="btn btn-accent" id="pass-save" type="button">احفظ الشيفرة</button>
+          </div>
+          <p class="status-line" id="pass-msg" aria-live="polite"></p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<!-- ==========================================================
+     نافذة التأكيد
+     بتظهر قبل أي حاجة بتتمسح.
+     ========================================================== -->
+
+<div class="a-modal" id="a-modal" hidden>
+  <div class="a-modal-card" role="dialog" aria-modal="true" aria-labelledby="a-modal-text">
+    <img class="a-modal-mark" src="assets/logo.png" alt="" width="48" height="52" aria-hidden="true">
+    <p id="a-modal-text"></p>
+    <div class="a-modal-actions">
+      <button class="btn btn-accent" id="a-modal-ok" type="button">امسح</button>
+      <button class="btn btn-line" id="a-modal-cancel" type="button">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+<script src="data.js"></script>
+<script src="admin.js"></script>
+
+</body>
+</html>

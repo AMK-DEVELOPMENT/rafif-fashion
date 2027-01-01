@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+# لوحة الإدارة مش للفهرسة ومش للزوار.
